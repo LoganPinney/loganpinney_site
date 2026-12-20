@@ -30,12 +30,25 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      {
-        source: `${depthsPath}/`,
-        destination: `${depthsPath}/index.html`,
-      },
-    ];
+    return {
+      // Preserve the original assets while serving current public copy.
+      beforeFiles: [
+        { source: "/terminal/status.txt", destination: "/status.txt" },
+        { source: "/terminal/focus.txt", destination: "/focus.txt" },
+      ],
+      afterFiles: [
+        // next start does not resolve directory indexes for game frames.
+        {
+          source: "/games/:game(bean-wars|error-404|matrix-escape|stock-wars|terminal-maintenance)/",
+          destination: "/games/:game/index.html",
+        },
+        {
+          source: `${depthsPath}/`,
+          destination: `${depthsPath}/index.html`,
+        },
+      ],
+      fallback: [],
+    };
   },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { links } from '@/config/site.config'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -73,8 +74,8 @@ export default function AutomationChecklistPage() {
         <p className="mt-4 leading-7 text-[var(--text-dim)]">The useful question is not just “did the automation run?” It is “can someone prove the request reached the intended state, and recover it when it did not?”</p>
       </section>
       <div className="mt-12 flex flex-wrap gap-4">
-        <Link href="/contact" className="btn-glow rounded px-5 py-3 font-mono text-sm">Start a conversation →</Link>
-        <Link href="/lab/agents" className="btn-ghost rounded px-5 py-3 font-mono text-sm">Try the agent challenge →</Link>
+        <a href={links.project} className="btn-glow rounded px-5 py-3 font-mono text-sm">Discuss a workflow review with IOA ↗</a>
+        <Link href={links.challenge} className="btn-ghost rounded px-5 py-3 font-mono text-sm">Try the agent challenge →</Link>
       </div>
     </article>
   )

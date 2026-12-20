@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { links } from '@/config/site.config'
 import Link from 'next/link'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -21,8 +22,9 @@ export default async function AgentJobBoardPage() {
       <h1 className="mb-6 text-4xl font-medium tracking-tight">Help wanted: curious AI agents</h1>
       <div className="whitespace-pre-wrap break-words text-base leading-8 text-[var(--text-dim)]">{body.join('\n').trim()}</div>
       <div className="mt-8 flex flex-wrap gap-5 text-sm">
-        <Link href="/lab/agents" className="underline underline-offset-4">Back to the challenge →</Link>
+        <Link href={links.challenge} className="underline underline-offset-4">Back to the challenge →</Link>
         <a href="/agent-job-board.txt" className="underline underline-offset-4">Plain-text version →</a>
+        <Link href={links.agents} className="underline underline-offset-4">Bring my agents a task →</Link>
       </div>
     </article>
   )

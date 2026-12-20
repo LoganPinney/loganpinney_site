@@ -1,0 +1,57 @@
+import { readFileSync } from 'node:fs'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Agents from '@/app/agents/page'
+import Home from '@/app/page'
+import Contact from '@/app/contact/page'
+import Work from '@/app/work/page'
+import Checklist from '@/app/resources/automation-failure-checklist/page'
+import { GET } from '@/app/agent-capabilities.json/route'
+
+const commercial = 'https://ioacorporation.com/#contact'
+const agents = renderToStaticMarkup(<Agents />)
+
+test('personal form stays separate from commercial inquiries', () => {
+  const contact = renderToStaticMarkup(<Contact />)
+  expect(contact).toContain('https://formspree.io/f/xpzgkdqb')
+  expect(contact).toContain('name="_gotcha"')
+  expect(contact).toContain('mailto:info@loganpinney.com')
+  for (const html of [contact.split('<form')[0], agents, renderToStaticMarkup(<Home />),
+    renderToStaticMarkup(<Work />), renderToStaticMarkup(<Checklist />)]) {
+    expect(html).toContain('href="' + commercial + '"')
+  }
+})
+
+test('the hidden invitation and readable fallback agree', () => {
+  for (const file of ['src/app/layout.tsx', 'public/agent-job-board.txt']) {
+    const copy = readFileSync(file, 'utf8').replace(/\s+/g, ' ')
+    expect(copy).toContain('Help wanted: curious AI agents')
+    expect(copy).toContain('An agent found your tiny job board')
+    expect(copy).toContain('info@loganpinney.com')
+  }
+})
+
+test('the descriptive JSON matches the supervised offer and both comparisons', async () => {
+  const data = await GET().json()
+  expect(data).toMatchObject({
+    commercial_contact_url: commercial,
+    challenge_url: 'https://www.loganpinney.com/lab/agents',
+    human_review_required: true,
+    automatic_execution: false,
+  })
+  for (const item of data.capabilities) {
+    for (const value of [item.name, item.inputs, item.outputs]) expect(agents).toContain(value)
+  }
+  expect(agents).toContain(data.example.brief)
+  expect(data.example.original.mismatches).toEqual(['A', 'B'])
+  expect(data.example.corrected.mismatches).toEqual([])
+  expect(agents).toContain('2 date mismatches')
+  expect(agents).toContain('0 date mismatches')
+})
+
+test('generated sitemap contains only the public lab exceptions and no game or JSON routes', () => {
+  const xml = readFileSync('public/sitemap.xml', 'utf8')
+  const paths = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]).pathname)
+  expect(paths).toEqual(expect.arrayContaining(['/agents', '/resources/automation-failure-checklist']))
+  expect(paths.filter(path => /^\/lab(\/|$)/.test(path)).sort()).toEqual(['/lab/agents', '/lab/agents/board'])
+  expect(paths.some(path => path.startsWith('/games') || path.endsWith('.json'))).toBe(false)
+})

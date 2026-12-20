@@ -10,6 +10,7 @@ import {
   labGames,
   type LabGame,
 } from '@/config/lab.config';
+import { links, siteConfig } from '@/config/site.config';
 import { hasCompleted, isUnlocked, unlockGame } from '@/lib/labProgress';
 
 type TerminalLine = {
@@ -429,17 +430,17 @@ if (command.startsWith('open ')) {
 
   case 'about':
   addLines([
-    { type: 'output', text: 'Logan Pinney — data systems architect.' },
+    { type: 'output', text: `${siteConfig.identity.name} | ${siteConfig.identity.title}` },
     {
       type: 'output',
-      text: 'I rebuild operational workflows, automation pipelines, and data systems that break under real-world pressure.',
+      text: 'I build software for live events and make games in Unreal Engine.',
     },
   ]);
   break;
 
 case 'work':
   addLines([
-    { type: 'output', text: 'Selected work: operational automation, integration architecture, validation systems, and workflow governance.' },
+    { type: 'output', text: 'Live event software, independent builds and Unreal teaching at /work' },
   ]);
   break;
 
@@ -447,15 +448,15 @@ case 'case':
   addLines([
     {
       type: 'output',
-      text: 'Operational automation case study: intake, approval gating, validation, sync states, exception handling, and audit-ready logs.',
+      text: 'Event staffing: validation, queue states, delivery logs and recovery at /work#staffing',
     },
   ]);
   break;
 
 case 'contact':
   addLines([
-    { type: 'output', text: 'info@loganpinney.com' },
-    { type: 'output', text: 'linkedin available from main navigation' },
+    { type: 'output', text: siteConfig.identity.email },
+    { type: 'output', text: 'LinkedIn in the footer · client work at ' + links.project },
   ]);
   break;
 
@@ -508,7 +509,7 @@ case 'lab':
         
       case 'whoami':
         addLines([
-          { type: 'output', text: 'operator rebuilding broken systems' },
+          { type: 'output', text: 'Logan Pinney · software engineer and data systems architect' },
         ]);
         break;
 
@@ -517,7 +518,7 @@ case 'lab':
         addLines([
           {
             type: 'output',
-            text: 'workflow automation · integrations · governance',
+            text: 'live event software · integrations · Unreal Engine',
           },
         ]);
         break;
@@ -527,7 +528,7 @@ case 'lab':
         addLines([
           {
             type: 'output',
-            text: 'select contracts · high-impact only',
+            text: 'Client projects go through IOA · ' + links.project,
           },
         ]);
         break;

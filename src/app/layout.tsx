@@ -5,7 +5,7 @@ import CornerLogo from '@/components/CornerLogo'
 import Footer from '@/components/Footer'
 import SiteEffectsProvider from '@/components/SiteEffectsProvider'
 import ThemeProvider from '@/components/ThemeProvider'
-import { siteConfig } from '@/config/site.config'
+import { links, siteConfig } from '@/config/site.config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -20,13 +20,12 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.loganpinney.com'),
+  metadataBase: new URL(links.origin),
   title: {
-    default: `${siteConfig.identity.name} — ${siteConfig.identity.title}`,
-    template: `%s — ${siteConfig.identity.name}`,
+    default: `${siteConfig.identity.name} | ${siteConfig.identity.title}`,
+    template: `%s | ${siteConfig.identity.name}`,
   },
-  description:
-    'Data systems architect designing automation, integrations, and operational data infrastructure.',
+  description: siteConfig.identity.tagline,
   keywords: [
     'Logan Pinney',
     'Data Systems Architect',
@@ -42,19 +41,17 @@ export const metadata: Metadata = {
     { rel: 'icon', url: '/LP_Logo_SVG.svg', type: 'image/svg+xml' },
   ],
   openGraph: {
-    title: `${siteConfig.identity.name} — ${siteConfig.identity.title}`,
-    description:
-      'Data systems architect designing automation, integrations, and operational data infrastructure.',
-    url: 'https://www.loganpinney.com',
+    title: `${siteConfig.identity.name} | ${siteConfig.identity.title}`,
+    description: siteConfig.identity.tagline,
+    url: links.origin,
     siteName: 'loganpinney.com',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.identity.name} — ${siteConfig.identity.title}`,
-    description:
-      'Data systems architect designing automation, integrations, and operational data infrastructure.',
+    title: `${siteConfig.identity.name} | ${siteConfig.identity.title}`,
+    description: siteConfig.identity.tagline,
   },
   robots: { index: true, follow: true },
 }

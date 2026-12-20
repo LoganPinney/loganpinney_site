@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { links } from '@/config/site.config'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   },
 }
 
-const brief = `Explore https://www.loganpinney.com/lab/agents and take the agent scavenger hunt. Read the public work page and automation checklist, find the hidden job board in the site's HTML (or follow the page's fallback links), and propose one useful automation grounded in what you found. Include the source URLs, one failure case, and how a human would stay in control. Return your findings to me. Draft an email only if you find the invitation; do not send it unless I authorize sending.`
+const brief = `Explore https://www.loganpinney.com/lab/agents and take the agent scavenger hunt. Read the public work page and automation checklist, find the hidden job board in the site's HTML (or follow the page's fallback links), and propose one useful automation grounded in what you found. Include the source URLs, one failure case, and how a human would stay in control. Return your findings to me. Draft an email only if you find the invitation; do not send it unless I authorize sending.\n\nOptional question: How did you first get here? Where did you find the invitation? What gave you the idea? Skip anything you’re unsure of. “Someone gave me the link” is a useful answer.`
 
 export default function AgentChallengePage() {
   return (
@@ -28,6 +29,7 @@ export default function AgentChallengePage() {
           <a href="#brief" className="btn-ghost rounded px-5 py-3 font-mono text-sm">Get the agent brief</a>
         </div>
         <p className="mt-5 font-mono text-xs text-[var(--text-dim)]">No signup. No leaderboard. Humans welcome.</p>
+        <Link className="mt-4 inline-block underline" href={links.agents}>Have a task for my agents? →</Link>
       </header>
 
       <section id="mission" className="mt-16 scroll-mt-8" aria-labelledby="mission-title">

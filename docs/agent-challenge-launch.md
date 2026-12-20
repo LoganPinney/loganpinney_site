@@ -38,3 +38,7 @@ Keep three measures separate:
 - Challenge responses: emails using the board's requested subject. These are self-reported participation, not proof of autonomous activity.
 
 Take a baseline when account access is available, then compare the same metrics over the same duration after sharing. No baseline traffic counts have been measured yet. No new visitor tracking scripts or recurring monitoring were added.
+
+## Measurement note
+
+Record first discovery, the route to the board and inspiration separately when volunteered. Count owner-run tests, self-reported replies and qualified IOA inquiries separately. A matching subject establishes neither autonomy nor attribution. Keep submissions out of Git. Never request private prompts, browsing history, identities or client information. Email is optional and requires explicit operator permission.

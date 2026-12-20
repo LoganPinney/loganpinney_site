@@ -9,18 +9,24 @@
  * ──────────────────────────────────────────────────────────────
  */
 
+export const links = {
+  origin: 'https://www.loganpinney.com',
+  work: '/work',
+  personal: '/contact',
+  challenge: '/lab/agents',
+  agents: '/agents',
+  capabilities: '/agent-capabilities.json',
+  company: 'https://ioacorporation.com/',
+  project: 'https://ioacorporation.com/#contact',
+} as const
+
 export const siteConfig = {
   // ─── Identity ──────────────────────────────────────────────
   identity: {
     name: 'Logan Pinney',
-    title: 'Data Systems Architect',
-    currentLine: 'currently: contract with Riot Games',
-    tagline: `Most operational mess is not a tooling problem. It is a structure problem.
-
-Bad schemas, weak handoffs, and brittle automations turn workflows into liabilities.
-
-I rebuild the structure underneath: data models, validation, orchestration, permissions, and failure handling so systems run reliably at scale.`,
-    location: 'Calgary, Alberta · remote-first',
+    title: 'Software Engineer & Data Systems Architect',
+    tagline: 'I build software for the people behind live events. I also make games in Unreal Engine and hide things in perfectly good websites.\n\nThis is where I share what I’ve built and what I’m trying next.',
+    location: 'Calgary, Alberta',
     email: 'info@loganpinney.com',
     linkedin: 'https://www.linkedin.com/in/logan-pinney-6954a4195/',
   },
@@ -63,84 +69,10 @@ I rebuild the structure underneath: data models, validation, orchestration, perm
 
   // ─── Navigation ────────────────────────────────────────────
   nav: [
-    { label: 'work', href: '/work' },
+    { label: 'work', href: links.work },
     { label: 'about', href: '/about' },
-    { label: 'contact', href: '/contact' },
+    { label: 'contact', href: links.personal },
   ],
-
-  // ─── Selected work (homepage cards) ────────────────────────
-  selectedWork: [
-    {
-      tag: 'riot games · contract',
-      title: 'Data Systems & Automation',
-      body: 'Architecting automation and integration systems across Airtable, Workato, and Google Workspace. Replaced manual workflows across immigration, staffing, and operations — reducing coordination overhead and eliminating failure-prone processes.',
-      period: 'ongoing',
-      href: 'https://www.riotgames.com/en',
-      cta: 'company site →',
-    },
-    {
-      tag: 'epic games · coursera',
-      title: 'Unreal Engine Fundamentals',
-      body: "Designed and built the flagship Coursera course, Unreal Engine Fundamentals as part of Epic Games' certification program.",
-      period: 'shipped',
-      href: 'https://www.coursera.org/learn/unreal-engine-fundamentals?specialization=epic-games-game-design-professional-certificate',
-      cta: 'course →',
-    },
-    {
-      tag: 'cg spectrum',
-      title: 'Authorized Instructor',
-      body: 'Mentored students through industry-ready Unreal Engine training programs. Built multiple curriculum, delivered live and async training.',
-      period: 'delivered',
-      href: 'https://www.cgspectrum.com/courses/realtime-3d-specialization',
-      cta: 'course →',
-    },
-    {
-      tag: 'kitbash3d',
-      title: 'Ambassador & QA',
-      body: 'QA on 50+ production-ready asset kits used in world-building for games, film, and virtual production.',
-      period: 'ongoing',
-      href: 'https://kitbash3d.com/collections',
-      cta: 'asset collection →',
-    },
-  ],
-
-  // ─── Stack (homepage tags) ─────────────────────────────────
-  stack: {
-    platforms: ['Airtable', 'Workato', 'Google Workspace', 'BigQuery'],
-    languages: [
-      'Python',
-      'JavaScript / TypeScript',
-      'SQL',
-      'Google Apps Script',
-    ],
-    integrations: ['REST APIs', 'Webhooks', 'OAuth flows', 'ETL orchestration'],
-    focus: [
-      'workflow automation',
-      'systems integration',
-      'data governance',
-      'reliability & observability',
-    ],
-  },
-
-  // ─── Terminal (hero animated block) ────────────────────────
-  terminal: [
-    { cmd: 'whoami', out: 'operator rebuilding broken systems' },
-    {
-      cmd: 'cat focus.txt',
-      out: 'workflow automation · integrations · governance',
-    },
-    {
-      cmd: 'cat outcomes.txt',
-      out: 'validated workflows · audit trails · fewer manual handoffs',
-    },
-    { cmd: 'echo $status', out: 'selective contract availability' },
-  ],
-
-  // ─── Status banner ─────────────────────────────────────────
-  status: {
-    label: 'selective contract availability',
-    color: 'accent', // 'accent' | 'success' | 'text'
-  },
 } as const
 
 export type SiteConfig = typeof siteConfig

@@ -1,6 +1,7 @@
+import { projects } from '@/config/work'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { siteConfig } from '@/config/site.config'
+import { links, siteConfig } from '@/config/site.config'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -14,34 +15,12 @@ export default function HomePage() {
     <div className="max-w-5xl mx-auto px-6 sm:px-8">
       {/* HERO */}
       <section className="pt-20 pb-8 sm:pt-24 sm:pb-10">
-        <div className="flex items-center gap-2 mb-6">
-          <span className="relative flex h-2 w-2">
-            <span
-              className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-              style={{ background: 'var(--accent)' }}
-            />
-            <span
-              className="relative inline-flex rounded-full h-2 w-2"
-              style={{
-                background: 'var(--accent)',
-                boxShadow:
-                  '0 0 6px var(--accent-glow), 0 0 12px var(--accent-glow)',
-              }}
-            />
-          </span>
-          <span
-            className={`font-mono text-[11px] uppercase tracking-widest ${glowText}`}
-            style={{ color: 'var(--accent)' }}
-          >
-            {siteConfig.status.label}
-          </span>
-        </div>
-
         <Link href="/about" className="group inline-block">
-          <h1 className="text-5xl sm:text-6xl font-medium tracking-tight leading-[1.05] mb-4 text-white transition-colors duration-200 group-hover:text-[var(--accent-dim)]">
+          <h1 className="text-[clamp(2rem,10vw,3rem)] sm:text-6xl font-medium tracking-tight leading-[1.05] mb-4 text-white transition-colors duration-200 group-hover:text-[var(--accent-dim)]">
             {siteConfig.identity.name}
             {blinkCursor && (
               <span
+                aria-hidden="true"
                 className={`cursor-blink ${glowText} transition-colors duration-200 group-hover:text-[var(--accent-dim)]`}
                 style={{ color: 'var(--accent)' }}
               >
@@ -62,7 +41,7 @@ export default function HomePage() {
           className="font-mono text-xs mb-8"
           style={{ color: 'var(--text-faint)' }}
         >
-          {siteConfig.identity.currentLine}
+          {siteConfig.identity.location}
         </p>
 
         <p
@@ -74,268 +53,48 @@ export default function HomePage() {
 
         <div className="flex flex-wrap gap-2 mb-8 md:mb-10">
           <Link
-            href="/contact"
+            href={links.work}
             className="btn-glow inline-flex items-center gap-2 font-mono text-sm font-medium px-5 py-2.5 rounded"
           >
-            fix your system <span aria-hidden>→</span>
+            See what I’ve built
           </Link>
-          <Link
-            href="/work"
+          <a
+            href={links.project}
             className="btn-ghost inline-flex items-center gap-2 font-mono text-sm px-5 py-2.5 rounded"
           >
-            view work <span aria-hidden>→</span>
-          </Link>
+            Work with me at IOA ↗
+          </a>
         </div>
       </section>
 
-      {/* FEATURED CASE STUDY */}
-      <section
-        className="py-16"
-        style={{ borderTop: '1px solid var(--border)' }}
-      >
-        <div className="mb-8">
-          <h2
-            className={`font-mono text-xs uppercase tracking-widest mb-8 ${glowText}`}
-            style={{ color: 'var(--accent)' }}
-          >
-            {'// featured case study'}
-          </h2>
-
-          <div className="rounded-md border border-[var(--border)] bg-[var(--bg-card)] p-6 transition-colors duration-200 hover:border-[var(--accent)] sm:p-8">
-            <div className="mb-4 flex flex-wrap gap-2">
-              {[
-                '400–1,200 participants per event',
-                'manual setup reduced',
-                'validated workflow',
-                'audit-ready logs',
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded border px-2.5 py-1 font-mono text-[11px]"
-                  style={{
-                    borderColor:
-                      'color-mix(in srgb, var(--accent) 30%, transparent)',
-                    color: 'var(--accent)',
-                  }}
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <h3 className="mb-3 text-2xl font-medium tracking-tight text-white">
-              Event Staffing Automation
-            </h3>
-
-            <p
-              className="mb-5 max-w-3xl leading-relaxed"
-              style={{ color: '#ccc' }}
-            >
-              Rebuilt manual staffing and event operations workflows into a
-              validated automation pipeline using Google Sheets, Apps Script,
-              Workato, Airtable, and delivery logging.
-            </p>
-
-            <p
-              className="mb-6 max-w-3xl text-sm leading-relaxed"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              The workflow supports event operations involving hundreds of
-              participants per event, reducing coordination overhead by
-              replacing fragile manual steps with structured data, queue states,
-              validation, and recoverable sync paths.
-            </p>
-
-            <Link
-              href="/contact"
-              className="btn-glow inline-flex items-center gap-2 rounded px-4 py-2 font-mono text-xs"
-            >
-              architecture walkthrough available upon request{' '}
-              <span aria-hidden>→</span>
+      <section className="border-t border-[var(--border)] py-10">
+        <h2 className="mb-6 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">Selected work</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {projects.filter(project => project.highlight).map(project => (
+            <Link key={project.id} href={links.work + '#' + project.id}
+              className={`group flex flex-col rounded-md border border-[var(--border-hover)] bg-[var(--bg-card)] p-5 transition hover:border-[var(--accent)] ${siteConfig.effects.cardHoverGlow ? 'hover:shadow-[0_0_12px_var(--accent-glow)]' : ''}`}>
+              <h3 className="mb-3 text-lg font-medium">{project.title}</h3>
+              <p className="mb-5 grow text-sm leading-6 text-[#bbb]">{project.highlight}</p>
+              <span className="font-mono text-xs text-[var(--accent)] group-hover:underline">Read more →</span>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTED WORK */}
-      <section
-        className="py-16"
-        style={{ borderTop: '1px solid var(--border)' }}
-      >
-        <div className="flex items-baseline justify-between mb-8">
-          <h2
-            className={`font-mono text-xs uppercase tracking-widest ${glowText}`}
-            style={{ color: 'var(--accent)' }}
-          >
-            {'// selected work'}
-          </h2>
-          <Link
-            href="/work"
-            className="font-mono text-xs transition-colors duration-200 hover:text-[var(--accent)]"
-            style={{ color: 'var(--text-dim)' }}
-          >
-            see all →
-          </Link>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {siteConfig.selectedWork.map((w) => (
-            <WorkCard key={w.title} {...w} />
           ))}
         </div>
       </section>
 
-      {/* STACK */}
-      <section
-        className="py-16"
-        style={{ borderTop: '1px solid var(--border)' }}
-      >
-        <h2
-          className={`font-mono text-xs uppercase tracking-widest mb-8 ${glowText}`}
-          style={{ color: 'var(--accent)' }}
-        >
-          {'// stack'}
-        </h2>
-
-        <div className="space-y-6">
-          <StackRow label="platforms" items={siteConfig.stack.platforms} />
-          <StackRow label="languages" items={siteConfig.stack.languages} />
-          <StackRow
-            label="integrations"
-            items={siteConfig.stack.integrations}
-          />
-          <StackRow label="focus" items={siteConfig.stack.focus} accent />
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section
-        className="py-20"
-        style={{ borderTop: '1px solid var(--border)' }}
-      >
-        <div className="max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl font-medium text-white mb-4 tracking-tight">
-            If your operations rely on spreadsheets, manual workarounds, or
-            fragile automations, the system is already failing.
-            <span className="block mt-8">
-              I fix the structure underneath it.
-            </span>
-            <span className="block mt-2">
-              Built to hold under real-world pressure.
-            </span>
-          </h2>
-
-          <p
-            className="mb-8 leading-relaxed"
-            style={{ color: 'var(--text-dim)' }}
-          >
-            I take on a limited number of contracts where the problems are real
-            and the system matters.
-          </p>
-
-          <Link
-            href="/contact"
-            className="btn-glow inline-flex items-center gap-2 font-mono text-sm font-medium px-5 py-2.5 rounded"
-          >
-            start a conversation <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-/* ---------- helpers ---------- */
-
-function WorkCard({
-  tag,
-  title,
-  body,
-  period,
-  href,
-  cta,
-}: {
-  tag: string
-  title: string
-  body: string
-  period: string
-  href: string
-  cta: string
-}) {
-  return (
-    <article className="rounded-md border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors duration-200 hover:border-[var(--accent)]">
-      <div className="flex items-center justify-between mb-3">
-        <span
-          className="font-mono text-[10px] uppercase tracking-widest"
-          style={{ color: 'var(--accent)' }}
-        >
-          {tag}
-        </span>
-        <span
-          className="font-mono text-[10px]"
-          style={{ color: 'var(--text-faint)' }}
-        >
-          {period}
-        </span>
-      </div>
-
-      <h3 className="text-white font-medium mb-2">{title}</h3>
-
-      <p
-        className="text-sm leading-relaxed"
-        style={{ color: 'var(--text-dim)' }}
-      >
-        {body}
-      </p>
-
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-glow mt-5 inline-flex w-fit items-center gap-2 rounded px-3 py-1.5 text-xs font-mono"
-      >
-        {cta}
-      </a>
-    </article>
-  )
-}
-
-function StackRow({
-  label,
-  items,
-  accent = false,
-}: {
-  label: string
-  items: readonly string[]
-  accent?: boolean
-}) {
-  return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-      <div
-        className="font-mono text-[11px] uppercase tracking-widest sm:w-32 shrink-0"
-        style={{ color: 'var(--text-dim)' }}
-      >
-        {label}
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {items.map((item) => (
-          <span
-            key={item}
-            className={`font-mono text-xs px-2.5 py-1 rounded border ${accent ? 'tag-accent' : ''}`}
-            style={
-              accent
-                ? undefined
-                : {
-                    background: 'var(--bg-card)',
-                    borderColor: 'var(--border-hover)',
-                    color: '#ccc',
-                  }
-            }
-          >
-            {item}
-          </span>
-        ))}
+      <div className="grid gap-10 border-t border-[var(--border)] pt-10 leading-7 sm:grid-cols-2">
+        <section>
+          <h2 className="mb-3 text-xl">An agent walks into a website.</h2>
+          <p>I hid a tiny job board here. Can your agent find it and pitch me one useful idea?</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm text-[var(--accent)]">
+            <Link href={links.challenge}>Take the challenge →</Link>
+            <Link href={links.agents}>Bring my agents a task →</Link>
+          </div>
+        </section>
+        <section>
+          <h2 className="mb-3 text-xl">Working together</h2>
+          <p>Veronica Fine and I run <a className="underline" href={links.company}>Integrated Operations Advisory Inc.</a> We build internal tools, connect systems and automate workflows.</p>
+          <a className="mt-4 inline-block text-sm text-[var(--accent)]" href={links.project}>Discuss a project with IOA ↗</a>
+        </section>
       </div>
     </div>
   )
