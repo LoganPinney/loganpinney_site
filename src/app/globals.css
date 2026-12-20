@@ -73,6 +73,20 @@ html[data-scanlines="true"] body::before {
   color: var(--bg);
 }
 
+footer [aria-label="Interactive terminal"] {
+  overflow-wrap: anywhere;
+}
+
+footer [aria-label="Interactive terminal"] span.text-white\/35,
+footer [aria-label="Interactive terminal"] span.text-white\/40,
+footer [aria-label="Interactive terminal"] input::placeholder {
+  color: var(--text-dim);
+}
+
+footer [aria-label="Interactive terminal"] input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
 *:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -328,6 +342,12 @@ html[data-scanlines="true"] body::before {
     display: none;
   }
 
+  html {
+    scroll-behavior: auto;
+  }
+
+  footer .animate-pulse,
+  .cursor-blink,
   .site-glitch-pulse {
     animation: none;
   }

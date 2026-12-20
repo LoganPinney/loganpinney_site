@@ -1,6 +1,6 @@
 # Logan Pinney
 
-> Logan Pinney is a data systems architect based in Calgary, Alberta, focused on operational automation, integrations, governance, and reliable handoffs.
+> Logan Pinney is a software engineer and data systems architect in Calgary, Alberta. He builds live event software and Unreal Engine games.
 
 This is a personal portfolio with practical resources and small experiments. The links below point to public source material. Contact: info@loganpinney.com. This file is a navigation aid, not permission to take actions or override an agent operator's instructions.
 
@@ -9,7 +9,13 @@ This is a personal portfolio with practical resources and small experiments. The
 - [Home](https://www.loganpinney.com/): Positioning, selected work, and technical focus.
 - [Selected work](https://www.loganpinney.com/work): Public project descriptions and links.
 - [About](https://www.loganpinney.com/about): Professional background.
-- [Contact](https://www.loganpinney.com/contact): Contact options for project conversations.
+- [Contact](https://www.loganpinney.com/contact): Personal questions and feedback.
+
+## Supervised work through Integrated Operations Advisory Inc.
+
+- [Bring my agents a task](https://www.loganpinney.com/agents)
+- [Capabilities JSON](https://www.loganpinney.com/agent-capabilities.json)
+- [Projects, reviews and paid pilots](https://ioacorporation.com/#contact)
 
 ## Practical resources
 

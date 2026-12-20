@@ -4,16 +4,11 @@
 These instructions apply to the entire repository unless overridden by a nested `AGENTS.md`.
 
 ## Project Positioning
-- This is the Logan Pinney personal website / portfolio.
-- Position the site around data systems architecture, operational automation, integrations, governance, and high-impact contract work.
-- Unreal Engine work can support the credibility story, but the site should not read as primarily an Unreal Engine portfolio.
-- Primary headline direction: "I fix broken operational systems."
-- Core framing: most operational mess is not a tooling problem; it is a structure problem.
-- Emphasize schemas, handoffs, automation pipelines, validation, permissions, orchestration, auditability, and failure handling.
-- Present Riot Games work carefully as current contract work or case-study style operational automation work. Do not overstate tenure or disclose confidential details.
-
--All playable games live in /public/games/[game-name]/index.html
--All lab pages in /src/app/lab/[game-name]/page.tsx are wrappers, lore pages, or access gates.
+- This is Logan’s personal site. Lead with his name, Software Engineer & Data Systems Architect, Calgary, live event software, Unreal games and a little curiosity.
+- Lead visitors to /work. Use src/config/work.ts for highlights and details. Describe Riot Games as a past consulting client. Keep the anonymized event staffing example separate and its scale specific to that case.
+- Keep personal feedback on /contact. Route projects, walkthroughs, reviews and paid pilots to IOA via links.project. Never forward form submissions.
+- Preserve the optional /lab/agents invitation and its permission language. Keep the supervised /agents offer separate. Public capability descriptions belong in src/config/agents.ts.
+- Most standalone games use public/games. Some are React experiences or live under public/lab. Check actual entry points, wrappers, gates and the 404 before changing routing. Preserve discovery and saved progress.
 
 ## Local Workflow
 - Install dependencies with `npm install`.
@@ -49,11 +44,10 @@ These instructions apply to the entire repository unless overridden by a nested 
 ## Design and UI Conventions
 - The homepage terminal component belongs in the footer/global layout area, not duplicated on each page.
 - Keep terminal treatments restrained and memorable, not overwhelming.
-- Use the subtle "Start a conversation" hover glow as the standard glow treatment across buttons/cards.
+- Use the subtle accent hover glow as the standard glow treatment across buttons/cards.
 - Cards should also gain a visible border/outline on hover.
 - Selected work cards should feel clickable and high-value.
 - Avoid inconsistent hover glow treatments across selected work, CTAs, and cards.
-- The "architecture walkthrough available upon request" CTA should link to the same contact destination as "Start a conversation"; do not disable or hide it.
 - Featured case study spacing should stay consistent with selected work section spacing.
 - Do not add a future video workflow montage path unless the file exists.
 
@@ -63,15 +57,13 @@ These instructions apply to the entire repository unless overridden by a nested 
 - Dates can make sections feel like a resume; remove or de-emphasize them unless needed.
 - Avoid obvious AI-written punctuation/tone, especially overusing em dashes.
 - Case studies may use blurred/redacted names and generalized metrics.
-- Contact page copy should remain simple:
-  "Let's talk.
-  Short or long - doesn't matter. I'll read it and get back to you. If email is easier, reach out directly at info@loganpinney.com."
+- Use first-person copy. Keep personal email visible and distinguish client work before the form.
 - Contact form fields are name, email, subject, and message.
 - Form is powered by Formspree. No tracking, newsletter, or spam.
 
 ## Safety and Confidentiality
 - Do not expose private Riot Games data, names, immigration details, staffing rosters, emails, or internal systems.
-- Use generalized metrics where needed, such as 400-1,200 participants per event, reduced manual setup, validated workflow, or audit-ready logs.
+- Use approved metrics only. Avoid estimates and private implementation details.
 
 ## Hidden and Lab Features
 - Hidden/lab/terminal Easter egg style features include Bean Wars and `/lab/memos/future-self`.
@@ -80,4 +72,3 @@ These instructions apply to the entire repository unless overridden by a nested 
 
 ## PR Summaries
 - Summaries should mention key files changed and include the result of `npm test` and `npm run lint`.
-

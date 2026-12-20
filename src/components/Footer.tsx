@@ -1,16 +1,16 @@
 import Link from 'next/link'
 import Terminal from '@/components/Terminal'
-import { siteConfig } from '@/config/site.config'
+import { links, siteConfig } from '@/config/site.config'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer
-  className="mt-24 px-6 pt-10 pb-20 sm:px-8 sm:pb-24"
-  style={{ borderTop: '1px solid var(--border)' }}
->
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      className="mt-24 px-6 pt-10 pb-20 sm:px-8 sm:pb-24"
+      style={{ borderTop: '1px solid var(--border)' }}
+    >
+      <div className="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         {/* left: nav */}
         <nav className="flex flex-wrap gap-5 font-mono text-xs">
           {siteConfig.nav.map((item) => (
@@ -21,9 +21,11 @@ export default function Footer() {
           <FooterLink href="/resources/automation-failure-checklist">
             field notes
           </FooterLink>
-          <FooterLink href="/lab/agents">
+          <FooterLink href={links.challenge}>
             agent challenge
           </FooterLink>
+          <FooterLink href={links.agents}>my agents</FooterLink>
+          <FooterLink href={links.company} external>IOA ↗</FooterLink>
           <FooterLink href={siteConfig.identity.linkedin} external>
             linkedin ↗
           </FooterLink>
@@ -33,7 +35,7 @@ export default function Footer() {
         </nav>
 
         {/* right: copy + legal */}
-        <div className="flex flex-col sm:items-end gap-2">
+        <div className="flex flex-col lg:items-end gap-2">
           <div className="font-mono text-[10px]" style={{ color: 'var(--text-faint)' }}>
             © {year} {siteConfig.identity.name}. all rights reserved.
           </div>
@@ -49,7 +51,8 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 max-w-5xl">
-        <div className="max-w-4xl opacity-70 transition-opacity duration-200 hover:opacity-100">
+        <p className="mb-3 text-sm text-[var(--text-dim)]">The terminal works. Try <code className="text-[var(--accent)]">help</code>.</p>
+        <div className="max-w-4xl">
           <Terminal />
         </div>
       </div>

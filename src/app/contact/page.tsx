@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/config/site.config'
+import { links, siteConfig } from '@/config/site.config'
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Logan Pinney about data systems, automation, or contract work.',
+    'Send me a personal note or bring a project to IOA.',
   alternates: { canonical: '/contact' },
 }
 
@@ -32,9 +32,7 @@ export default function ContactPage() {
           Let&apos;s talk.
         </h1>
         <p className="leading-relaxed" style={{ color: 'var(--text-dim)' }}>
-          Send the problem, the context, and what needs to change. If your
-          workflow is brittle, manual, unclear, or failing under real pressure,
-          I want to hear about it. If email is easier, reach me directly at{' '}
+          For a personal question or feedback, use the form below or email me at{' '}
           <a
             href={`mailto:${siteConfig.identity.email}`}
             className="underline hover:no-underline"
@@ -43,6 +41,9 @@ export default function ContactPage() {
             {siteConfig.identity.email}
           </a>
           .
+        </p>
+        <p className="mt-4 leading-relaxed">
+          For a project, workflow review or paid pilot, <a className="text-[var(--accent)] underline" href={links.project}>contact IOA ↗</a>. This form goes only to me.
         </p>
       </header>
 
@@ -66,7 +67,7 @@ export default function ContactPage() {
             required
             autoComplete="name"
             style={inputStyle}
-            className="w-full px-4 py-3 rounded outline-none font-sans text-sm"
+            className="w-full px-4 py-3 rounded font-sans text-sm"
           />
         </div>
 
@@ -85,7 +86,7 @@ export default function ContactPage() {
             required
             autoComplete="email"
             style={inputStyle}
-            className="w-full px-4 py-3 rounded outline-none font-sans text-sm"
+            className="w-full px-4 py-3 rounded font-sans text-sm"
           />
         </div>
 
@@ -102,7 +103,7 @@ export default function ContactPage() {
             name="subject"
             type="text"
             style={inputStyle}
-            className="w-full px-4 py-3 rounded outline-none font-sans text-sm"
+            className="w-full px-4 py-3 rounded font-sans text-sm"
           />
         </div>
 
@@ -120,7 +121,7 @@ export default function ContactPage() {
             required
             rows={6}
             style={inputStyle}
-            className="w-full px-4 py-3 rounded outline-none font-sans text-sm resize-y"
+            className="w-full px-4 py-3 rounded font-sans text-sm resize-y"
           />
         </div>
 

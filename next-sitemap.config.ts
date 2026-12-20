@@ -17,6 +17,9 @@ const config: IConfig = {
     '/lab',
     '/lab/*',
     '/sprites',
+    '/games/**',
+    '/**/*.json',
+    '/*.json',
   ],
 };
 
