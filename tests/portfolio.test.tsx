@@ -70,3 +70,18 @@ test('AI Experiments hosts SkyCat and gives the existing stealth link one destin
   expect(game).toContain('property="og:image" content="https://www.loganpinney.com/images/experiments/skycat-social.jpg"')
   expect(game).toContain('src="play.js"')
 })
+
+test('SkyCat V2.1 serves the full runtime and keeps sharing and ending controls', () => {
+  const root = 'public/games/skycat'
+  const html = readFileSync(root + '/index.html', 'utf8')
+  const scripts = [...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(match => match[1])
+  expect(scripts).toEqual(['registration.js', 'core.js', 'sound.js', 'view.js', 'pen.js', 'instruments.js', 'pages.js', 'play.js'])
+  for (const script of scripts) expect(readFileSync(root + '/' + script).length).toBeGreaterThan(0)
+  for (const art of ['den-back.webp', 'dome-back.webp', 'final-reading.webp', 'final-lantern.webp']) {
+    expect(readFileSync(root + '/art/' + art).subarray(8, 12).toString()).toBe('WEBP')
+  }
+  expect(html).toContain('id="other">Try the other window')
+  expect(html).toContain('id="again">Read again')
+  expect(html).toContain('name="twitter:card" content="summary_large_image"')
+  expect(html).toContain('property="og:image:type" content="image/jpeg"')
+})

@@ -35,7 +35,7 @@ function clipFrame(atlas,g){
       return [t.frames[index*t.span+frame-1],0];
     }
   }
-  if(g.pose==='Idle'&&g.stage==='cross'&&g.x>g.layout.lip[0]&&g.x<g.layout.lip[1]){
+  if(g.pose==='Idle'&&g.scene==='spread'&&g.stage==='cross'&&g.x>g.layout.lip[0]&&g.x<g.layout.lip[1]){
     const phase=(g.idle-.225)%5;
     if(phase>0&&phase<1.10){
       const q=clamp(Math.min(phase,1.10-phase)/.407);
@@ -67,7 +67,9 @@ function footPlane(layout,frame,x,dir){
   const y=paws.reduce((acc,p)=>acc+sample(x+p[0]*cs*dir)-sn*p[0]*dir,0)/paws.length;
   return {y,theta};
 }
-window.SkyView=class{
+window.SpreadView=class{
+  static stamp=stamp;
+  static frame=clipFrame;
   constructor(ctx,data){
     this.c=ctx;this.m=data.layout;this.a=data.atlas;
     this.tail=this.m.tail.map(pixel);
@@ -83,18 +85,6 @@ window.SkyView=class{
     this.c.imageSmoothingEnabled=true;
     this.c.imageSmoothingQuality='high';
     this.c.lineJoin='round';this.c.lineCap='round';
-    // Warm the clipped thread, brass reflection, moving eyelid and both character sheets
-    // while the chart is still hidden. Use a scratch pose, without touching the live journey.
-    if(typeof createImageBitmap==='function'){
-      const sample=new SkyCore.Journey(m);
-      for(const pose of [{t:.07,acting:true,engaging:true},{t:0,ending:.5,stage:'blink',pose:'Look',facing:-1}]){
-        this.draw(Object.assign(sample,pose));
-        try{
-          const print=await createImageBitmap(this.c.canvas);
-          print.close();
-        }catch(_){break}
-      }
-    }
   }
   part(key){
     const [x,y,w,h,u,v]=this.m.plates[key];
@@ -106,17 +96,33 @@ window.SkyView=class{
   }
   sky(e){
     this.part('sleeper');
-    if(e<=.005){this.part('asleep');return}
-    if(e>=.995){this.part('awake');return}
-    const [x,y]=pixel(this.m.eye),c=this.c;
-    const a=blend(7,-27,e),b=blend(20,-27,e);
+    this.drawSkyEye(e,...pixel(this.m.eye),1,()=>this.part('awake'));
+  }
+  // A single ink contour at rest. Both scenes reveal the original iris
+  // through the same aperture, with fixed corners at every opening.
+  drawSkyEye(e,x,y,k,paintIris){
+    const c=this.c,t=clamp(e);
+    const left=[x-30*k,y-11*k],right=[x+29*k,y-7*k];
+    const top=[x+k*blend(-18,-10,t),y+k*blend(13,-27,t),
+               x+k*blend(4,10,t),y+k*blend(15,-23.5,t)];
+    const low=[x+k*blend(-18,-21,t),y+13*k,
+               x+k*blend(4,16,t),y+k*blend(15,31,t)];
+    const across=([a,b,d,f],w=0)=>c.bezierCurveTo(a,b-w,d,f-w,...right);
+    const back=([a,b,d,f],w=0)=>c.bezierCurveTo(d,f+w,a,b+w,...left);
+    const inkLid=(curve,w)=>{
+      c.beginPath();c.moveTo(...left);
+      across(curve,w);back(curve,w);c.closePath();c.fill();
+    };
     c.save();
-    c.beginPath();c.moveTo(x-34,y-10);
-    c.bezierCurveTo(x-23,y+a,x+3,y+b,x+31,y-8);
-    c.lineTo(x+31,y+21);c.lineTo(x-34,y+21);c.closePath();c.clip();
-    this.part('awake');c.restore();
-    c.beginPath();c.moveTo(x-34,y-10);c.bezierCurveTo(x-23,y+a,x+3,y+b,x+31,y-8);
-    c.strokeStyle='#32232a';c.lineWidth=3.5;c.stroke();
+    if(t>0){
+      c.save();c.beginPath();c.moveTo(...left);
+      across(top);back(low);c.closePath();c.clip();
+      paintIris();c.restore();
+    }
+    c.fillStyle='#302129';
+    if(t>0)inkLid(low,k*1.65*Math.min(1,t*6));
+    inkLid(top,k*blend(2.85,2.2,t));
+    c.restore();
   }
   thread(remaining){
     if(remaining<=.02)return;
@@ -136,7 +142,10 @@ window.SkyView=class{
     const c=this.c,m=this.m;
     c.save();
     c.beginPath();c.rect(m.shore[0][0][0]*W-2,0,(m.lip[1]-m.lip[0])*W+4,H);c.clip();
-    for(const {id,f} of links){
+    // Each section's right-hand brass hinge covers the next section's end grain.
+    // Paint back to front without changing the physical order of the seven stars.
+    for(let i=links.length-1;i>=0;i--){
+      const {id,f}=links[i];
       if(f<.092)continue;
       const step=Math.min(m.hingeAngles.length-1,Math.floor((f-.092)*8.86));
       c.globalAlpha=smooth((f-.092)*9.54);
@@ -187,28 +196,29 @@ window.SkyView=class{
   }
   hardware(g){
     const {c,m}=this;
-    const power=g.stage==='blink'?smooth((g.ending-.06)/.84):0;
+    const power=g.stage==='restored'?smooth((g.time-g.returnedAt-.06)/.84):0;
     if(power>0){
       const [x,y]=pixel(m.lantern);
       c.save();c.globalAlpha=power;this.part('beacon');
       const lamp=c.createRadialGradient(x,y,15,x,y,103);
       lamp.addColorStop(0,'rgba(255,238,107,.18)');lamp.addColorStop(.45,'rgba(255,191,61,.23)');
       lamp.addColorStop(1,'rgba(254,166,58,0)');
-      c.globalAlpha*=1-smooth((g.ending-1.3)/2.3);
+      c.globalAlpha*=1-smooth((g.time-g.returnedAt-1.3)/2.3);
       c.fillStyle=lamp;c.fillRect(x-104,y-104,208,208);c.restore();
     }
     this.tilted('pointer',m.pointer,.068*Math.sin(g.time*.453)*(1-power));
     for(let i=0;i<2;i++){
       const borrow=i===0;
-      const t=borrow?(g.stage==='borrow'?g.t:1):g.stage==='return'?1-g.t:g.stage==='blink'?1:0;
+      const t=borrow?(g.stage==='borrow'?g.t:1):g.stage==='return'?1-g.t:g.stage==='restored'?1:0;
       const press=.5-.5*Math.cos(t*TAU*5);
       const sign=borrow?-1:1;
       this.tilted('wheel'+i,m.wheel[i],sign*t*TAU);
-      this.tilted('grip'+i,m.wheel[i],sign*.163*press);
+      const point=i===1&&g.notice==='door'&&g.time-g.lastHint<2.8?Math.sin(PI*(g.time-g.lastHint)/2.8)**.39:0;
+      this.tilted('grip'+i,m.wheel[i],sign*.163*press-point*.49);
     }
   }
   leaf(g){
-    if(g.t>0&&g.t<1||g.stage==='blink')return;
+    if(g.t>0&&g.t<1||g.stage==='restored')return;
     for(let j=0;j<2;j++){
       const t=((g.time+[.31,5.7][j])%12.4)/4.31;
       if(t>1)continue;
@@ -235,27 +245,6 @@ window.SkyView=class{
     const k=1/a.scale;
     c.drawImage(this.sheets[sheet],sx,sy,w,h,-a.anchor[0]*k,-a.anchor[1]*k,w*k,h*k);
     c.restore();
-  }
-  hint(g){
-    const j=g.wheel;
-    if(j<0||g.engaging||g.stage==='blink')return;
-    const [x,y]=pixel(this.m.grips[j]),c=this.c;
-    c.save();c.translate(x+(j?6:-6),y-98+Math.sin(g.time*3)*2.1);
-    c.rotate(-.067);c.lineWidth=1.94;c.strokeStyle='#49302b';c.fillStyle='#fff7df';
-    const rim=new Path2D('M 3 -21 C 16 -21 23 -11 21 3 C 20 15 11 22 2 21 L -3 29 L -6 20 C -16 18 -23 11 -22 -2 C -20 -15 -12 -22 3 -21 Z');
-    c.fill(rim);c.stroke(rim);
-    c.strokeStyle='#ad7236';c.lineWidth=1.22;c.beginPath();c.arc(0,0,18,-1.5,4.22);c.stroke();
-    c.fillStyle='#793228';
-    c.fill(new Path2D('M-7 -11 Q1 -10 10 -12 L10 -5 L9 -5 Q8 -10 4 -9 L0 -9 L-2 -2 L2 -2 Q5 -2 6 -5 L7 -5 L5 3 L4 3 Q4 0 1 0 L-2 0 L-4 9 Q4 11 8 5 L9 5 L7 12 Q-1 11 -11 12 L-10 10 L-8 9 L-3 -9 L-7 -10 Z'));
-    c.restore();
-  }
-  draw(g){
-    const {links,tailEnd}=g.mechanism;
-    this.c.drawImage(this.back,0,0);
-    this.sky(g.skyEye);this.thread(tailEnd);
-    this.bridge(links);this.hardware(g);this.leaf(g);
-    this.exchange(g,links);
-    this.cat(g);this.hint(g);
   }
 }
 })();
