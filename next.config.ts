@@ -22,9 +22,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // Next redirects tolerate trailing slashes by default; keep this exact.
+        // Next redirects tolerate trailing slashes by default; keep these exact.
         source: `${depthsPath}((?!/))`,
         destination: `${depthsPath}/`,
+        permanent: true,
+      },
+      {
+        source: "/games/skycat((?!/))",
+        destination: "/games/skycat/",
         permanent: true,
       },
     ];
@@ -39,7 +44,7 @@ const nextConfig: NextConfig = {
       afterFiles: [
         // next start does not resolve directory indexes for game frames.
         {
-          source: "/games/:game(bean-wars|error-404|matrix-escape|stock-wars|terminal-maintenance)/",
+          source: "/games/:game(bean-wars|error-404|matrix-escape|skycat|stock-wars|terminal-maintenance)/",
           destination: "/games/:game/index.html",
         },
         {

@@ -55,3 +55,18 @@ test('generated sitemap contains only the public lab exceptions and no game or J
   expect(paths.filter(path => /^\/lab(\/|$)/.test(path)).sort()).toEqual(['/lab/agents', '/lab/agents/board'])
   expect(paths.some(path => path.startsWith('/games') || path.endsWith('.json'))).toBe(false)
 })
+
+test('AI Experiments hosts SkyCat and gives the existing stealth link one destination', () => {
+  const home = renderToStaticMarkup(<Home />)
+  const work = renderToStaticMarkup(<Work />)
+  expect(home).toContain('href="/work#stealth"')
+  expect(work.match(/id="stealth"/g)).toHaveLength(1)
+  expect(work).toContain('id="ai-experiments"')
+  expect(work).toContain('href="/games/skycat/"')
+  expect(work).toContain('href="https://hollowswoodsman.itch.io/bonetobewild"')
+  expect(work).toContain('<summary')
+  const game = readFileSync('public/games/skycat/index.html', 'utf8')
+  expect(game).toContain('rel="canonical" href="https://www.loganpinney.com/games/skycat/"')
+  expect(game).toContain('property="og:image" content="https://www.loganpinney.com/images/experiments/skycat-social.jpg"')
+  expect(game).toContain('src="play.js"')
+})

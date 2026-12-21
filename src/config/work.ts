@@ -2,6 +2,7 @@ type Project = {
   id: string
   title: string
   highlight?: string
+  galleryPlacement?: boolean
   sections: [string, string][]
   courses?: [string, string][]
 }
@@ -35,6 +36,7 @@ export const projects: Project[] = [
   {
     id: 'stealth',
     title: 'A T. rex in the spotlight',
+    galleryPlacement: true,
     highlight: 'I made a game where a T. rex skeleton has to freeze when the spotlight hits it.',
     sections: [
       ['Independent Unreal Engine prototype', 'I packaged three levels around one rule. The skeleton can move in the dark. When the spotlight detects it, the movement state switches to frozen. Once the beam passes, the player can move again.'],
