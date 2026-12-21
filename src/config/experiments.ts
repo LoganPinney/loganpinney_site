@@ -26,7 +26,7 @@ export const experiments: readonly Experiment[] = [
     id: 'stealth',
     title: 'Director’s Cut: Bone To Be Wild',
     description: 'A living T-Rex skeleton escapes a Hollywood movie set in this comedic stealth adventure. Created as a solo developer for the 2026 Epic AI MegaJam.',
-    image: { src: '/images/experiments/bone-to-be-wild.webp', fit: 'contain' },
+    image: { src: '/images/experiments/bone-to-be-wild-widescreen.webp' },
     tags: ['Unreal Engine 5', 'Blender', 'Codex'],
     action: { href: 'https://hollowswoodsman.itch.io/bonetobewild', label: 'Download on itch.io', external: true },
     details: {
