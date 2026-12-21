@@ -12,7 +12,19 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-l
 #tools button:hover,#tools button:focus-visible,#tools button:active{opacity:1;background:#ebdab589}
 .slash,#mute[aria-pressed=true] .waves{display:none}
 #mute[aria-pressed=true] .slash{display:block}
-#status{position:absolute;bottom:3%;width:100%;text-align:center;pointer-events:none;font:italic clamp(14px,1.36vw,26px) Georgia,serif;letter-spacing:.025em}
+[hidden]{display:none!important}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:1em;align-items:center;justify-content:center;font:italic clamp(16px,2.7vw,34px) Georgia,serif;text-align:center;padding:1.2em;color:#713a2d}
+#loading:before{content:'☾';font:1.5em Georgia,serif;color:#b57832}
+#retry,#back{color:#49302b;background:#fff5dcef;border:1.5px solid #7d5034;padding:.45em .95em;border-radius:2em;font:italic clamp(16px,1.5vw,26px) Georgia,serif;min-height:44px}
+#back{position:absolute;top:max(2%,env(safe-area-inset-top));left:max(1.65%,env(safe-area-inset-left));z-index:3}
+#status{position:absolute;top:0;pointer-events:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#end{position:absolute;left:18%;right:18%;bottom:6.8%;height:10%;display:grid;grid-template-columns:41% 55%;gap:4%}
+#end button{opacity:0;min-height:44px}
+#end button:focus-visible{outline:2px solid #885631;opacity:1;color:transparent;border-radius:52px}
+#touch button:last-of-type.hold{font-size:clamp(17px,2.35vw,29px);background:#ffedaf}
+body.tactile #tools button{width:clamp(44px,5vw,62px)}
+body.ended #touch{display:none!important}
+body.tactile #page{isolation:isolate}
 #touch{display:none}
 body.tactile #touch{display:flex;position:absolute;left:max(1.6%,env(safe-area-inset-left));right:max(1.6%,env(safe-area-inset-right));bottom:max(2.4%,env(safe-area-inset-bottom));gap:1.5vw;pointer-events:none}
 #touch button{background:#fff8e6ef;width:clamp(50px,7.3vw,82px);aspect-ratio:1;box-shadow:inset 0 0 0 3px #fff9e9,inset 0 0 0 4px #ad875d;border:1.5px solid #624832;border-radius:52% 48% 51% 49%;pointer-events:auto;font:italic bold clamp(25px,3vw,36px) Georgia,serif}
@@ -24,4 +36,8 @@ body.tactile #touch{bottom:auto;top:calc(100% + 24px);left:5%;right:5%;gap:4vw}
 #touch button{width:clamp(52px,15vw,82px)}
 body.tactile #tools{bottom:calc(100% + 12px);top:auto;right:4%}
 body.tactile #tools button{color:#fff2d4;width:44px;opacity:1}
+body.tactile #back{top:auto;bottom:calc(100% + 12px);left:4%}
+body.tactile #status{clip-path:none;top:auto;bottom:calc(100% + 82px);height:auto;width:100%;text-align:center;font:italic 19px/1.25 Georgia,serif;color:#fff4d8;padding:0 4%}
+body.tactile #end{top:calc(100% + 20px);left:2%;right:2%;height:auto}
+body.tactile #end button{border:1px solid #ceaa66;border-radius:42px;font:italic 16px Georgia,serif;color:#fff4d8;opacity:1}
 }

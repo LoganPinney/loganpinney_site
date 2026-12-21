@@ -12,13 +12,13 @@ export const experiments: readonly Experiment[] = [
   {
     id: 'skycat',
     title: 'The Cat Who Borrowed the Sky',
-    description: 'An interactive illustrated storybook about a little cartographer cat who borrows seven stars from a sleeping constellation. Built using procedural Blender environments, watercolour materials and AI-assisted development.',
+    description: 'In The House Beyond the Stars, Nib borrows seven stars to build a bridge. To find his way home, he has to give them back. Explore a little cartographer’s den, aim a brass telescope and choose which window to light in this playable watercolour storybook.',
     image: { src: '/images/experiments/skycat.webp' },
     tags: ['Blender', 'JavaScript', 'Codex'],
     action: { href: '/games/skycat/', label: 'Play in Browser' },
     details: {
       label: 'Controls',
-      copy: 'Move with A/D or the arrow keys. Hold E at either wheel, press M to toggle sound, or R to restart. Touch controls are built in; landscape gives you the largest view.',
+      copy: 'Move or line up a tracing with A/D or the arrow keys. Press E to interact. Hold E at a wheel and release to pause. Escape goes back, M toggles sound and R restarts. Touch controls are built in.',
     },
   },
   {
