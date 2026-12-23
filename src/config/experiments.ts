@@ -12,13 +12,13 @@ export const experiments: readonly Experiment[] = [
   {
     id: 'skycat',
     title: 'The Cat Who Borrowed the Sky',
-    description: 'In The House Beyond the Stars, Nib borrows seven stars to build a bridge. To find his way home, he has to give them back. Explore a little cartographer’s den, aim a brass telescope and choose which window to light in this playable watercolour storybook.',
+    description: 'Borrow seven stars to build a bridge in The House Beyond the Stars. Then choose Explore the World to meet Sio, mend a map, grow a seedling and light the Manor windows. I built this two-chapter watercolour game in Blender and JavaScript with Codex.',
     image: { src: '/images/experiments/skycat.webp' },
     tags: ['Blender', 'JavaScript', 'Codex'],
     action: { href: '/games/skycat/', label: 'Play in Browser' },
     details: {
       label: 'Controls',
-      copy: 'Move or line up a tracing with A/D or the arrow keys. Press E to interact. Hold E at a wheel and release to pause. Escape goes back, M toggles sound and R restarts. Touch controls are built in.',
+      copy: 'Move with A/D or the arrow keys. Press E to interact or hold it at a wheel. Tab opens the map in Explore the World. Esc goes back, R restarts and M toggles sound. Touch controls are built in.',
     },
   },
   {

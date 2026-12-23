@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>The Cat Who Borrowed the Sky · The House Beyond the Stars</title>
-<meta name="description" content="Explore The House Beyond the Stars, an illustrated storybook about a little cat who borrows seven stars and must give them back.">
+<meta name="description" content="Borrow seven stars to build a bridge, then explore the world with Nib and Sio. Play both chapters and five little games in your browser.">
 <link rel="canonical" href="https://www.loganpinney.com/games/skycat/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Cat Who Borrowed the Sky · The House Beyond the Stars">
-<meta property="og:description" content="Explore The House Beyond the Stars, an illustrated storybook about a little cat who borrows seven stars and must give them back.">
+<meta property="og:title" content="The Cat Who Borrowed the Sky · Sio &amp; Nib">
+<meta property="og:description" content="Borrow seven stars to build a bridge, then explore the world with Nib and Sio. Play both chapters and five little games in your browser.">
 <meta property="og:url" content="https://www.loganpinney.com/games/skycat/">
 <meta property="og:image" content="https://www.loganpinney.com/images/experiments/skycat-social.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Nib at a warm window looking up at the constellation cat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Cat Who Borrowed the Sky · The House Beyond the Stars">
-<meta name="twitter:description" content="An illustrated storybook you can play in your browser.">
+<meta name="twitter:title" content="The Cat Who Borrowed the Sky · Sio &amp; Nib">
+<meta name="twitter:description" content="Explore a watercolour world with Nib and Sio. Two chapters and five little games to play in your browser.">
 <meta name="twitter:image" content="https://www.loganpinney.com/images/experiments/skycat-social.jpg">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="page.css">
@@ -28,9 +28,27 @@
 <script defer src="pen.js"></script>
 <script defer src="instruments.js"></script>
 <script defer src="pages.js"></script>
+<link rel="stylesheet" href="book.css">
+<script defer src="explore.js"></script>
+<script defer src="world.js"></script>
+<script defer src="craft.js"></script>
 <script defer src="play.js"></script>
 </head>
-<body>
+<body class="at-cover">
+<section id="cover" aria-label="Choose a chapter">
+  <div class="coverEdge" aria-hidden="true"></div>
+  <div class="titleArt" aria-hidden="true"><img src="art/estate.webp" alt=""><canvas width="1200" height="1200" id="sky"></canvas></div>
+  <div class="titleBlock">
+    <svg class="bookplate" viewBox="0 0 340 55" aria-hidden="true"><path d="M6 31Q70 25 130 31M210 31Q270 25 334 31M148 30q-11 0-19-9q-4 10 19 9q-16 1-18 8q9-1 18-8m44 0q11 0 19-9q4 10-19 9q16 1 18 8q-9-1-18-8"/><path class="gold" d="M170 5Q173 26 189 28Q172 31 170 51Q167 31 151 28Q167 25 170 5Z"/><circle cx="91" cy="29" r="3"/><circle cx="249" cy="29" r="3"/></svg>
+    <h1><span>The Cat Who</span><br>Borrowed<br><em>the</em> Sky</h1>
+    <nav id="chapters" aria-label="Stories">
+      <button id="chapter" class="bookChoice"><span class="numeral">I</span><span id="firstName">Begin the Story</span><span class="tailArrow">→</span></button>
+      <button id="explore" class="bookChoice primary"><span class="numeral">II</span><span>Explore the World</span><span class="tailArrow">→</span></button>
+      <button id="resume" hidden>Continue with Sio</button>
+    </nav>
+    <p id="coverNote">Sio &amp; Nib</p>
+  </div>
+</section>
 <main id="page">
  <canvas id="chart" width="1920" height="1080" aria-label="The Cat Who Borrowed the Sky. Move with A and D or arrow keys. E interacts. Hold E to turn a wheel. Escape leaves a close-up. R restarts and M toggles sound." tabindex="0"></canvas>
  <div id="loading" role="status"><span>Opening the atlas…</span><button id="retry" hidden>Try again</button></div>
@@ -39,8 +57,21 @@
  <div id="end" hidden>
   <button id="again">Read again</button>
   <button id="other">Try the other window</button>
+  <button id="fromEnd">Explore the World</button>
+ </div>
+ <div id="routeUI" hidden>
+  <button id="chartKey" title="Route (Tab)" aria-label="Open route map">Map</button>
+  <div id="compassNote" aria-live="polite"></div>
+  <button id="skip" hidden>Skip</button>
+  <button id="retryMove" hidden>Try again</button>
+  <div id="choices" hidden></div>
+ </div>
+ <div id="restartBox" hidden role="dialog" aria-label="Start this walk again">
+   <p>Begin a new walk?</p><span>Your other story will stay where you left it.</span>
+   <div><button id="stay">Keep walking</button><button id="fresh">New walk</button></div>
  </div>
  <aside id="tools" aria-label="Game controls">
+  <button id="shelf" title="Choose a chapter" aria-label="Choose a chapter"><svg viewBox="0 0 36 36"><path d="M18 10Q12 5 3 7V28Q13 26 18 31Q23 26 33 28V7Q24 5 18 10V31"/></svg></button>
   <button id="reset" title="Restart (R)" aria-label="Restart (R)"><svg viewBox="0 0 36 36"><path d="M7 11Q17 1 26 9C38 19 23 37 11 28Q7 25 6 21M7 4L6 13L15 12"/></svg></button>
   <button id="mute" title="Mute (M)" aria-label="Mute (M)" aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 14L10 14L18 7L18 29L10 22L4 22Z"/><path class="waves" d="M23 13Q28 18 23 23M27 9Q36 18 27 27"/><path class="slash" d="M23 14L31 22M23 22L31 14"/></svg></button>
  </aside>

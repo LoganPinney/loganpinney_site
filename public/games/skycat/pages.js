@@ -47,14 +47,24 @@ window.SkyView=class extends SpreadView{
   }
   get small(){return this.tactile&&window.innerWidth<1000}
   async ready(){
-    // Keep only permanent stock, the original character and first page at launch.
+    // The jacket only needs the sky cat and resting Nib. Load a chapter on request.
     this.tiles=new Map();this.inFlight=new Map();this.reading=null;this.plan='';
     for(const [set,value] of Object.entries(this.p)){
       if(!value.files)continue;
       this.images[set]={};
       for(const [key,file] of Object.entries(value.files))this.tiles.set(set+'.'+key,{set,key,file})
     }
-    await Promise.all([super.ready(),this.reserve({scene:'den'})])
+    await super.ready()
+  }
+  shelve(){
+    // A prefetched tile can finish after the player has put the chapter down.
+    // acquire() checks wanted before installing it.
+    this.wanted=new Set();this.plan='';this.reading=null;
+    for(const layer of Object.values(this.images)){
+      for(const [key,image] of Object.entries(layer)){
+        image.close?.();delete layer[key]
+      }
+    }
   }
   acquire(id){
     if(this.inFlight.has(id))return this.inFlight.get(id);
