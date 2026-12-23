@@ -71,15 +71,22 @@ test('AI Experiments hosts SkyCat and gives the existing stealth link one destin
   expect(game).toContain('src="play.js"')
 })
 
-test('SkyCat V2.1 serves the full runtime and keeps sharing and ending controls', () => {
+test('SkyCat serves both chapters and keeps sharing and ending controls', () => {
   const root = 'public/games/skycat'
   const html = readFileSync(root + '/index.html', 'utf8')
   const scripts = [...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(match => match[1])
-  expect(scripts).toEqual(['registration.js', 'core.js', 'sound.js', 'view.js', 'pen.js', 'instruments.js', 'pages.js', 'play.js'])
+  expect(scripts).toEqual(['registration.js', 'core.js', 'sound.js', 'view.js', 'pen.js', 'instruments.js', 'pages.js', 'explore.js', 'world.js', 'craft.js', 'play.js'])
   for (const script of scripts) expect(readFileSync(root + '/' + script).length).toBeGreaterThan(0)
-  for (const art of ['den-back.webp', 'dome-back.webp', 'final-reading.webp', 'final-lantern.webp']) {
+  for (const art of ['den-back.webp', 'dome-back.webp', 'final-reading.webp', 'final-lantern.webp', 'estate.webp', 'sio.webp', 'manor.webp', 'T01-room.webp', 'G01-room.webp', 'R03-room.webp', 'R05-room.webp', 'R02-room.webp']) {
     expect(readFileSync(root + '/art/' + art).subarray(8, 12).toString()).toBe('WEBP')
   }
+  expect(html).toContain('href="book.css"')
+  expect(html).toContain('id="chapter"')
+  expect(html).toContain('id="explore"')
+  expect(html).toContain('Explore the World')
+  expect(html).toContain('Continue with Sio')
+  expect(html).toContain('id="chartKey"')
+  expect(readFileSync(root + '/art/two.mp4').subarray(4, 8).toString()).toBe('ftyp')
   expect(html).toContain('id="other">Try the other window')
   expect(html).toContain('id="again">Read again')
   expect(html).toContain('name="twitter:card" content="summary_large_image"')

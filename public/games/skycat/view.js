@@ -6,6 +6,18 @@ const PI=Math.PI,TAU=2*PI;
 const W=1920,H=1080;
 const pixel=([x,y])=>[x*W,y*H];
 function stamp(file){
+  // Decode large sheets away from the display thread when supported.
+  if(typeof createImageBitmap==='function'&&/^https?:$/.test(location.protocol)){
+    return fetch('art/'+file).then(async r=>{
+      if(!r.ok)throw new Error('Missing plate '+file);
+      const bin=await r.blob();
+      try{return await createImageBitmap(bin)}
+      catch{return stampImage(file)}
+    })
+  }
+  return stampImage(file)
+}
+function stampImage(file){
   return new Promise((resolve,reject)=>{
     const im=new Image();
     im.onload=async()=>{
@@ -81,10 +93,18 @@ window.SpreadView=class{
   }
   async ready(){
     const m=this.m;
-    [this.back,this.bank,...this.sheets]=await Promise.all([m.background,m.bank,...this.a.sheets].map(stamp));
+    this.sheets=[];this.prepared=false;this.book=null;
+    [this.bank,this.sheets[0]]=await Promise.all([m.bank,this.a.sheets[0]].map(stamp));
     this.c.imageSmoothingEnabled=true;
     this.c.imageSmoothingQuality='high';
     this.c.lineJoin='round';this.c.lineCap='round';
+  }
+  prepare(){
+    if(this.prepared)return null;
+    if(!this.book)this.book=Promise.all([this.m.background,...this.a.sheets.slice(1)].map(stamp)).then(([sky,...rest])=>{
+      this.back=sky;this.sheets.push(...rest);this.prepared=true
+    });
+    return this.book
   }
   part(key){
     const [x,y,w,h,u,v]=this.m.plates[key];

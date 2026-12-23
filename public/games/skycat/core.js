@@ -453,5 +453,5 @@
       if(prev!==this.pose)this.poseTime=0;
     }
   }
-  return {Journey,transfer,at,clamp,smooth,blend,N,WIND_SECONDS,END_HOLD};
+  return {Journey,Crossing,transfer,at,clamp,smooth,blend,N,WIND_SECONDS,END_HOLD};
 });
