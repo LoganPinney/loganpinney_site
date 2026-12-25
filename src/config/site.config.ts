@@ -12,6 +12,7 @@
 export const links = {
   origin: 'https://www.loganpinney.com',
   work: '/work',
+  learn: '/learn',
   personal: '/contact',
   challenge: '/lab/agents',
   agents: '/agents',
@@ -70,6 +71,7 @@ export const siteConfig = {
   // ─── Navigation ────────────────────────────────────────────
   nav: [
     { label: 'work', href: links.work },
+    { label: 'learn', href: links.learn },
     { label: 'about', href: '/about' },
     { label: 'contact', href: links.personal },
   ],

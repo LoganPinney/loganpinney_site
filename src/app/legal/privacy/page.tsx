@@ -93,6 +93,14 @@ export default function PrivacyPage() {
                 Next.js)
               </span>
             </li>
+            <li className="flex gap-2">
+              <span style={{ color: 'var(--accent)' }} aria-hidden>›</span>
+              <span>
+                <strong>YouTube</strong> — tutorial videos. The embedded player
+                connects to YouTube in privacy-enhanced mode only when you choose
+                to load it. You can download lesson files without loading the player.
+              </span>
+            </li>
           </ul>
         </section>
 

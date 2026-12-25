@@ -52,6 +52,7 @@ export const projects: Project[] = [
       ['KitBash3D', 'I reviewed 60+ asset kits and developed a course and a test game in Unreal Editor for Fortnite (UEFN). The game recorded 75,000 plays in three weeks.'],
     ],
     courses: [
+      ['Scanner tutorial and student files →', '/learn/scanner'],
       ['Unreal Engine Fundamentals on Coursera ↗', 'https://www.coursera.org/learn/unreal-engine-fundamentals?specialization=epic-games-game-design-professional-certificate'],
       ['CG Spectrum real-time 3D course ↗', 'https://www.cgspectrum.com/courses/realtime-3d-specialization'],
     ],
