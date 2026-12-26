@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { links, siteConfig } from '@/config/site.config'
+import { siteConfig } from '@/config/site.config'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'Send me a personal note or bring a project to IOA.',
+  description: 'Send me a personal note, ask a question or share feedback on a lesson.',
   alternates: { canonical: '/contact' },
 }
 
@@ -40,10 +39,7 @@ export default function ContactPage() {
           >
             {siteConfig.identity.email}
           </a>
-          .
-        </p>
-        <p className="mt-4 leading-relaxed">
-          For a project, workflow review or paid pilot, <a className="text-[var(--accent)] underline" href={links.project}>contact IOA ↗</a>. This form goes only to me.
+          . This form goes only to me.
         </p>
       </header>
 

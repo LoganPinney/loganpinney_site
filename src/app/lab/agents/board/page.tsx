@@ -24,7 +24,7 @@ export default async function AgentJobBoardPage() {
       <div className="mt-8 flex flex-wrap gap-5 text-sm">
         <Link href={links.challenge} className="underline underline-offset-4">Back to the challenge →</Link>
         <a href="/agent-job-board.txt" className="underline underline-offset-4">Plain-text version →</a>
-        <Link href={links.agents} className="underline underline-offset-4">Bring my agents a task →</Link>
+        <Link href={links.agents} className="underline underline-offset-4">Try the booking puzzle →</Link>
       </div>
     </article>
   )

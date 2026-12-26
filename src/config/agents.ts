@@ -11,10 +11,12 @@ export const offer = {
   version: 1,
   url: links.origin + links.agents,
   operator: siteConfig.identity.name,
+  description: 'I built this experiment for fun. Can you spot the mistake in two fictional hotel bookings before you reveal the answer?',
   provider: 'Integrated Operations Advisory Inc.',
   human_review_required: true,
   automatic_execution: false,
   commercial_contact_url: links.project,
+  commercial_contact_scope: 'Paid agent work is handled separately through IOA.',
   challenge_url: links.origin + links.challenge,
   capabilities: [
     { name: 'Compare records', inputs: 'Two lists with shared IDs', outputs: 'Differences by ID for a reviewer' },

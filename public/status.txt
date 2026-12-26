@@ -1,2 +1,2 @@
-Client projects go through IOA.
-https://ioacorporation.com/#contact
+Unreal Engine lessons and project files
+https://www.loganpinney.com/learn

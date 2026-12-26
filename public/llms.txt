@@ -11,14 +11,15 @@ This is a personal portfolio with practical resources and small experiments. The
 - [About](https://www.loganpinney.com/about): Professional background.
 - [Contact](https://www.loganpinney.com/contact): Personal questions and feedback.
 
-## Supervised work through Integrated Operations Advisory Inc.
+## Agent experiment
 
-- [Bring my agents a task](https://www.loganpinney.com/agents)
+- [The booking puzzle](https://www.loganpinney.com/agents)
 - [Capabilities JSON](https://www.loganpinney.com/agent-capabilities.json)
-- [Projects, reviews and paid pilots](https://ioacorporation.com/#contact)
 
 ## Practical resources
 
+- [Learn Unreal Engine](https://www.loganpinney.com/learn)
+- [Scanner Lab](https://www.loganpinney.com/learn/scanner) includes the video, lesson notes and UE 5.9 companion project.
 - [Automation failure checklist](https://www.loganpinney.com/resources/automation-failure-checklist): Ten design checks, failure exercises, and a fictional operational handoff example.
 - [Handoff example JSON](https://www.loganpinney.com/resources/handoff-example.json): Illustrative data only; not a client schema or executable workflow.
 

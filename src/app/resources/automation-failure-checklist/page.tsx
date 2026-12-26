@@ -64,7 +64,7 @@ export default function AutomationChecklistPage() {
       <section className="mt-14" aria-labelledby="schema-title">
         <h2 id="schema-title" className="mb-4 text-2xl font-medium">A small handoff record</h2>
         <p className="mb-5 leading-7 text-[var(--text-dim)]">This fictional intake record separates approval from delivery. It is a design sketch, not a client schema or a complete implementation. Keeping those states separate prevents “approved” from being mistaken for “successfully delivered”.</p>
-        <pre className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-6 font-mono text-sm leading-7"><code>{schema}</code></pre>
+        <pre tabIndex={0} role="region" aria-labelledby="schema-title" className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-6 font-mono text-sm leading-7"><code>{schema}</code></pre>
         <a href="/resources/handoff-example.json" className="mt-4 inline-block text-sm underline underline-offset-4">Open the example JSON →</a>
         <p className="mt-6 leading-7 text-[var(--text-dim)]">Use the event ID to recognize repeated deliveries and the record ID to identify the business request. A version belongs to that source record. An event ID alone does not guarantee that an external email or API write happens once: delivery still needs a durable checkpoint, a downstream idempotency key where supported, or reconciliation.</p>
       </section>
@@ -74,8 +74,7 @@ export default function AutomationChecklistPage() {
         <p className="mt-4 leading-7 text-[var(--text-dim)]">The useful question is not just “did the automation run?” It is “can someone prove the request reached the intended state, and recover it when it did not?”</p>
       </section>
       <div className="mt-12 flex flex-wrap gap-4">
-        <a href={links.project} className="btn-glow rounded px-5 py-3 font-mono text-sm">Discuss a workflow review with IOA ↗</a>
-        <Link href={links.challenge} className="btn-ghost rounded px-5 py-3 font-mono text-sm">Try the agent challenge →</Link>
+        <Link href={links.challenge} className="btn-glow rounded px-5 py-3 font-mono text-sm">Try the agent challenge →</Link>
       </div>
     </article>
   )

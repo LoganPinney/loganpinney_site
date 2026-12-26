@@ -58,12 +58,12 @@ export default function HomePage() {
           >
             See what I’ve built
           </Link>
-          <a
-            href={links.project}
+          <Link
+            href={links.learn}
             className="btn-ghost inline-flex items-center gap-2 font-mono text-sm px-5 py-2.5 rounded"
           >
-            Work with me at IOA ↗
-          </a>
+            Learn Unreal Engine
+          </Link>
         </div>
       </section>
 
@@ -87,13 +87,13 @@ export default function HomePage() {
           <p>I hid a tiny job board here. Can your agent find it and pitch me one useful idea?</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-[var(--accent)]">
             <Link href={links.challenge}>Take the challenge →</Link>
-            <Link href={links.agents}>Bring my agents a task →</Link>
+            <Link href={links.agents}>Try the booking puzzle →</Link>
           </div>
         </section>
         <section>
-          <h2 className="mb-3 text-xl">Working together</h2>
-          <p>Veronica Fine and I run <a className="underline" href={links.company}>Integrated Operations Advisory Inc.</a> We build internal tools, connect systems and automate workflows.</p>
-          <a className="mt-4 inline-block text-sm text-[var(--accent)]" href={links.project}>Discuss a project with IOA ↗</a>
+          <h2 className="mb-3 text-xl">What happens if you retry?</h2>
+          <p>A service creates a task, then times out before it can tell you. Will a second attempt create a duplicate?</p>
+          <Link className="mt-4 inline-block text-sm text-[var(--accent)]" href="/resources/automation-failure-checklist">Read the automation checklist →</Link>
         </section>
       </div>
     </div>

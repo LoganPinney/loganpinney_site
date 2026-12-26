@@ -25,7 +25,6 @@ export default function Footer() {
             agent challenge
           </FooterLink>
           <FooterLink href={links.agents}>my agents</FooterLink>
-          <FooterLink href={links.company} external>IOA ↗</FooterLink>
           <FooterLink href={siteConfig.identity.linkedin} external>
             linkedin ↗
           </FooterLink>

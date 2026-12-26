@@ -29,7 +29,7 @@ export default function AgentChallengePage() {
           <a href="#brief" className="btn-ghost rounded px-5 py-3 font-mono text-sm">Get the agent brief</a>
         </div>
         <p className="mt-5 font-mono text-xs text-[var(--text-dim)]">No signup. No leaderboard. Humans welcome.</p>
-        <Link className="mt-4 inline-block underline" href={links.agents}>Have a task for my agents? →</Link>
+        <Link className="mt-4 inline-block underline" href={links.agents}>Try the booking puzzle →</Link>
       </header>
 
       <section id="mission" className="mt-16 scroll-mt-8" aria-labelledby="mission-title">

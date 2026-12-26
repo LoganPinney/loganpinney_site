@@ -456,7 +456,7 @@ case 'case':
 case 'contact':
   addLines([
     { type: 'output', text: siteConfig.identity.email },
-    { type: 'output', text: 'LinkedIn in the footer · client work at ' + links.project },
+    { type: 'output', text: 'LinkedIn in the footer · personal notes at ' + links.personal },
   ]);
   break;
 
@@ -528,7 +528,7 @@ case 'lab':
         addLines([
           {
             type: 'output',
-            text: 'Client projects go through IOA · ' + links.project,
+            text: 'Unreal Engine lessons and project files · ' + links.learn,
           },
         ]);
         break;

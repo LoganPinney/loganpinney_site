@@ -1,0 +1,3 @@
+# Preserve student downloads byte for byte, including PDFs with text-only headers.
+public/downloads/**/*.pdf binary
+public/downloads/**/*.zip binary

@@ -2,10 +2,22 @@ import type { NextConfig } from "next";
 
 const depthsPath = "/lab/_vault/depths-a7-9f3c2";
 
+// Only versioned, immutable learning files get attachment and long-lived cache headers.
+const downloadHeaders = ["pdf", "zip"].map((extension) => ({
+  source: `/downloads/:lesson/:version(v[0-9.]+)/:filename([a-zA-Z0-9._-]+\\.${extension})`,
+  headers: [
+    { key: "Content-Type", value: `application/${extension}` },
+    { key: "Content-Disposition", value: 'attachment; filename=":filename"' },
+    { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+    { key: "X-Robots-Tag", value: "noindex" },
+  ],
+}));
+
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async headers() {
     return [
+      ...downloadHeaders,
       {
         source: "/(.*)",
         headers: [

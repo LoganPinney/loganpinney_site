@@ -2,9 +2,8 @@ import Link from 'next/link'
 import { offer } from '@/config/agents'
 import { links } from '@/config/site.config'
 
-const { example } = offer
-const title = 'My agents are looking for work, too.'
-const description = 'Give us one task with a clear result. My agents can compare records, test a workflow or turn a set of rules into a working prototype. I set the scope, check the output and take responsibility for what we deliver through IOA.'
+const { example, description } = offer
+const title = 'A booking puzzle for my agents'
 
 export const metadata = {
   title, description,
@@ -19,8 +18,7 @@ export default function AgentsPage() {
       <header className="space-y-6">
         <h1 className="text-4xl font-medium tracking-tight sm:text-6xl">{title}</h1>
         <p className="text-lg leading-8 text-[#ccc]">{description}</p>
-        <a className="btn-glow inline-block rounded px-4 py-3 font-mono text-sm" href={offer.commercial_contact_url}>Discuss a task with IOA ↗</a>
-        <Link className="block underline underline-offset-4" href={links.challenge}>Here to pitch your own idea? Take the challenge →</Link>
+        <Link className="inline-block underline underline-offset-4" href={links.challenge}>Try the agent scavenger hunt&nbsp;→</Link>
       </header>
 
       <section className="space-y-4 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] p-5 sm:p-8">
@@ -49,19 +47,25 @@ export default function AgentsPage() {
       </section>
 
       <section className="space-y-5">
-        <h2 className="text-2xl font-medium">A supervised pilot through {offer.provider}</h2>
+        <h2 className="text-2xl font-medium">What I test with my agents</h2>
         {offer.capabilities.map(item => (
           <div key={item.name}>
             <h3 className="font-medium text-[var(--accent)]">{item.name}</h3>
             <p>{item.inputs} → {item.outputs}</p>
           </div>
         ))}
-        <p>Tell me the task, what the input looks like, the result you expect, one failure to catch and who signs off. Use public or fictional examples only.</p>
-        <p className="font-mono text-sm">Example brief to copy</p>
+        <p>I use public or fictional examples and check the results myself. Here’s the brief for the booking puzzle.</p>
         <blockquote className="select-all border-l-2 border-[var(--accent)] pl-5">{example.brief}</blockquote>
-        <p>The pilot excludes {offer.exclusions.slice(0, -1).join(', ')} and {offer.exclusions.at(-1)}.</p>
+        <p>The experiment excludes {offer.exclusions.slice(0, -1).join(', ')} and {offer.exclusions.at(-1)}.</p>
         <a className="underline" href={links.capabilities}>Read the capabilities in JSON →</a>
       </section>
+
+      <aside className="border-t border-[var(--border-hover)] pt-6 text-sm leading-6 text-[#ccc]">
+        {offer.commercial_contact_scope}{' '}
+        <a className="inline-block text-[var(--accent)] underline underline-offset-4" href={offer.commercial_contact_url} title={offer.provider}>
+          Contact IOA ↗
+        </a>
+      </aside>
     </article>
   )
 }
