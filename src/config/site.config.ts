@@ -17,7 +17,6 @@ export const links = {
   challenge: '/lab/agents',
   agents: '/agents',
   capabilities: '/agent-capabilities.json',
-  company: 'https://ioacorporation.com/',
   project: 'https://ioacorporation.com/#contact',
 } as const
 

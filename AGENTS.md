@@ -6,8 +6,8 @@ These instructions apply to the entire repository unless overridden by a nested 
 ## Project Positioning
 - This is Logan’s personal site. Lead with his name, Software Engineer & Data Systems Architect, Calgary, live event software, Unreal games and a little curiosity.
 - Lead visitors to /work. Use src/config/work.ts for highlights and details. Describe Riot Games as a past consulting client. Keep the anonymized event staffing example separate and its scale specific to that case.
-- Keep personal feedback on /contact. Route projects, walkthroughs, reviews and paid pilots to IOA via links.project. Never forward form submissions.
-- Preserve the optional /lab/agents invitation and its permission language. Keep the supervised /agents offer separate. Public capability descriptions belong in src/config/agents.ts.
+- Keep /contact personal. Never forward form submissions. Leave general business solicitations off the site.
+- Preserve the optional /lab/agents invitation and its permission language. Keep the /agents experiment for fun distinct from paid agent work. Only /agents and /agent-capabilities.json carry the separate IOA paid referral via links.project. Public capability descriptions belong in src/config/agents.ts.
 - Most standalone games use public/games. Some are React experiences or live under public/lab. Check actual entry points, wrappers, gates and the 404 before changing routing. Preserve discovery and saved progress.
 
 ## Local Workflow
@@ -57,7 +57,7 @@ These instructions apply to the entire repository unless overridden by a nested 
 - Dates can make sections feel like a resume; remove or de-emphasize them unless needed.
 - Avoid obvious AI-written punctuation/tone, especially overusing em dashes.
 - Case studies may use blurred/redacted names and generalized metrics.
-- Use first-person copy. Keep personal email visible and distinguish client work before the form.
+- Use first-person copy. Keep personal email visible before the form.
 - Contact form fields are name, email, subject, and message.
 - Form is powered by Formspree. No tracking, newsletter, or spam.
 

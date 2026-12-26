@@ -29,9 +29,6 @@ export default function WorkPage() {
         ))}
       </div>
       <ExperimentGallery />
-      <div className="mx-auto max-w-3xl">
-        <a className="btn-glow inline-block rounded px-5 py-3 font-mono text-sm" href={links.project}>Ask IOA for a walkthrough ↗</a>
-      </div>
     </article>
   )
 }

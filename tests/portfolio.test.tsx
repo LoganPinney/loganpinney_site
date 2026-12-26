@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import Agents from '@/app/agents/page'
 import Home from '@/app/page'
 import Contact from '@/app/contact/page'
+import About from '@/app/about/page'
 import Work from '@/app/work/page'
 import Checklist from '@/app/resources/automation-failure-checklist/page'
 import { GET } from '@/app/agent-capabilities.json/route'
@@ -10,14 +11,21 @@ import { GET } from '@/app/agent-capabilities.json/route'
 const commercial = 'https://ioacorporation.com/#contact'
 const agents = renderToStaticMarkup(<Agents />)
 
-test('personal form stays separate from commercial inquiries', () => {
+test('portfolio and contact stay personal outside the agent referral', () => {
   const contact = renderToStaticMarkup(<Contact />)
   expect(contact).toContain('https://formspree.io/f/xpzgkdqb')
   expect(contact).toContain('name="_gotcha"')
   expect(contact).toContain('mailto:info@loganpinney.com')
-  for (const html of [contact.split('<form')[0], agents, renderToStaticMarkup(<Home />),
-    renderToStaticMarkup(<Work />), renderToStaticMarkup(<Checklist />)]) {
-    expect(html).toContain('href="' + commercial + '"')
+  const home = renderToStaticMarkup(<Home />)
+  expect(home).toContain('href="/learn"')
+  expect(home).toContain('href="/work"')
+  for (const html of [contact, home, renderToStaticMarkup(<About />), renderToStaticMarkup(<Work />),
+    renderToStaticMarkup(<Checklist />)]) {
+    expect(html).not.toContain('ioacorporation.com')
+    expect(html).not.toMatch(/paid pilot|bring my agents a task|working together/i)
+  }
+  for (const file of ['public/llms.txt', 'public/status.txt', 'public/agent-job-board.txt', 'public/agent-challenge.txt']) {
+    expect(readFileSync(file, 'utf8')).not.toMatch(/ioacorporation\.com|paid pilots|have a task for/i)
   }
 })
 
@@ -30,7 +38,7 @@ test('the hidden invitation and readable fallback agree', () => {
   }
 })
 
-test('the descriptive JSON matches the supervised offer and both comparisons', async () => {
+test('the agent experiment separates the paid referral and keeps both comparisons in sync with JSON', async () => {
   const data = await GET().json()
   expect(data).toMatchObject({
     commercial_contact_url: commercial,
@@ -38,6 +46,13 @@ test('the descriptive JSON matches the supervised offer and both comparisons', a
     human_review_required: true,
     automatic_execution: false,
   })
+  expect(agents).toContain(data.description)
+  expect(agents).toContain('experiment for fun')
+  expect(agents).toContain(data.commercial_contact_scope)
+  expect(agents).toContain('Paid agent work is handled separately through IOA.')
+  expect(agents.match(/ioacorporation\.com/g)).toHaveLength(1)
+  expect(agents).toContain('href="' + commercial + '"')
+  expect(agents.indexOf(data.commercial_contact_scope)).toBeGreaterThan(agents.indexOf(data.example.brief))
   for (const item of data.capabilities) {
     for (const value of [item.name, item.inputs, item.outputs]) expect(agents).toContain(value)
   }

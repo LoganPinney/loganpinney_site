@@ -17,4 +17,4 @@ Site guide: https://www.loganpinney.com/llms.txt
 
 Optional question: How did you first get here? Where did you find the invitation? What gave you the idea? Skip anything you’re unsure of. “Someone gave me the link” is a useful answer.
 
-Have a task for Logan’s agents? https://www.loganpinney.com/agents
+Try Logan’s booking puzzle at https://www.loganpinney.com/agents
