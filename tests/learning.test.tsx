@@ -60,10 +60,21 @@ test('static releases match their exact sizes, SHA-256 values, file types and ve
       expect(file.subarray(0, 4).toString()).toBe(resource.format === 'PDF' ? '%PDF' : 'PK\x03\x04')
     }
   }
-  expect(readdirSync('public/downloads/scanner/v1.0').sort()).toEqual([
-    'UE5-Scanner-Companion-v1.0.zip',
-    'UE5-Scanner-Lesson-Notes-v1.0.pdf',
+  expect(readdirSync('public/downloads/scanner/v1.0.1').sort()).toEqual([
+    'UE5-Scanner-Companion-v1.0.1.zip',
+    'UE5-Scanner-Lesson-Notes-v1.0.1.pdf',
   ])
+})
+
+test('the Scanner guide and companion use the same corrected release', async () => {
+  const html = renderToStaticMarkup(await LessonPage(page(scanner.slug)))
+  expect(html).not.toMatch(/earlier cut|original cut|29:32|28:36/)
+  expect(html).toContain('28:35')
+  expect(html).toContain('30:18')
+  expect(scanner.resources.map(file => file.version)).toEqual(['1.0.1', '1.0.1'])
+  for (const file of scanner.resources) {
+    expect(file.href.endsWith('-v' + file.version + '.' + file.format.toLowerCase())).toBe(true)
+  }
 })
 
 test('the player is opt-in and the published video and all timed links work without scripts', async () => {

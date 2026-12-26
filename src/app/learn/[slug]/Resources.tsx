@@ -44,7 +44,7 @@ export function StudentResources({ lesson }: { lesson: Lesson }) {
       {lesson.resourceNote && (
         <p className="mt-4 text-sm leading-6 text-[#bbb]">
           {lesson.resourceNote}{' '}
-          {!!lesson.video?.chapters?.length && <a className="text-[var(--accent)] underline underline-offset-4" href="#chapters">See updated chapters ↓</a>}
+          {!!lesson.video?.chapters?.length && <a className="text-[var(--accent)] underline underline-offset-4" href="#chapters">View chapters ↓</a>}
         </p>
       )}
     </section>
